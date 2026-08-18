@@ -14,7 +14,7 @@ const state = {
 
 // ── Coupon Definitions ────────────────────────────────────────────────────────
 const COUPONS = {
-  'SWATHI200': { discount: 0.50, type: 'percent', minOrder: 200, label: '50% OFF', description: '50% discount on orders above $200' },
+  'SWATHI100': { discount: 0.50, type: 'percent', minOrder: 200, label: '50% OFF', description: '50% discount on orders above $200' },
   'GLAM20':    { discount: 0.20, type: 'percent', minOrder: 0,   label: '20% OFF', description: '20% off sitewide' },
 };
 
@@ -193,13 +193,13 @@ function renderCart() {
       </div>
     ` : `
       <div class="coupon-row">
-        <input id="couponInput" class="coupon-input" type="text" placeholder="Coupon code (e.g. SWATHI200)"
+        <input id="couponInput" class="coupon-input" type="text" placeholder="Coupon code (e.g. SWATHI100)"
           onkeydown="if(event.key==='Enter') applyCoupon()"
           oninput="this.style.borderColor=''"
           style="text-transform:uppercase" />
         <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
       </div>
-      <div class="coupon-hint">Try <strong>SWATHI200</strong> for 50% off orders over $200</div>
+      <div class="coupon-hint">Try <strong>SWATHI100</strong> for 50% off orders over $200</div>
     `}
 
     <div class="cart-subtotal" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-200)">
@@ -286,7 +286,7 @@ function renderCouponBanner() {
         <div class="coupon-banner-center">
           <div class="coupon-banner-code-box">
             <span class="coupon-banner-code-label">USE CODE</span>
-            <span class="coupon-banner-code" id="couponCodeDisplay">SWATHI200</span>
+            <span class="coupon-banner-code" id="couponCodeDisplay">SWATHI100</span>
             <button class="coupon-banner-copy" onclick="copyCouponCode()" id="copyBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
@@ -311,15 +311,15 @@ function renderCouponBanner() {
 }
 
 function copyCouponCode() {
-  navigator.clipboard.writeText('SWATHI200').then(() => {
+  navigator.clipboard.writeText('SWATHI100').then(() => {
     const btn = document.getElementById('copyBtn');
     if (btn) { btn.textContent = '✓ Copied!'; btn.style.background = 'var(--pink)'; btn.style.color = '#fff'; }
-    toast('Coupon code SWATHI200 copied! 🎉', '📋');
+    toast('Coupon code SWATHI100 copied! 🎉', '📋');
     setTimeout(() => {
       if (btn) { btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy'; btn.style.background = ''; btn.style.color = ''; }
     }, 2000);
   }).catch(() => {
-    toast('Code: SWATHI200 — copy it manually!', '📋');
+    toast('Code: SWATHI100 — copy it manually!', '📋');
   });
 }
 
